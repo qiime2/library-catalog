@@ -1,15 +1,235 @@
-books:
-  - url: https://use.qiime2.org/en/stable/
-    source: https://github.com/caporaso-lab/using-qiime2
-    title: 'Using QIIME 2'
-    description: 'Your guide to becoming a QIIME 2 Framework power user.'
-    order: 0
+# The Stacks, https://library.rachis.org/stacks.
+# The library's daily update reads this file (npm-scripts/2-update-books.ts
+# and npm-scripts/2-update-stacks.ts in qiime2/library).
+# Image paths are under the library's static/ directory.
+# In titles, blurbs and descriptions, `backticks` mark inline code, and the
+# docs page sets the word rachis in monospace wherever it appears.
 
-  - url: https://develop.qiime2.org/en/stable/
-    source: https://github.com/caporaso-lab/developing-with-qiime2
-    title: 'Developing with QIIME 2'
-    description: 'Your guide for writing, testing, and distributing QIIME 2 plugins, interfaces, and documentation.'
+# The books, in shelf order.
+# `shelf` sets the cover; `pages` is where the "From the shelves" card picks a
+# random page: a MyST site's myst.search.json or a Sphinx site's objects.inv,
+# limited to pages whose path starts with an `include` prefix (all pages if
+# none) and leaving out pages whose last path segment is in `exclude`.
+books:
+  - url: https://docs.qiime2.org/en/stable/
+    source: https://github.com/qiime2/amplicon-docs
+    title: 'Microbiome marker gene analysis with QIIME 2'
+    description: 'Learn to use QIIME 2 for marker gene (amplicon) data analysis, from raw sequences through publication-quality visualizations and statistics.'
+    order: 0
+    shelf:
+      audience: Amplicon analysis
+      color: '#ed2224'
+      image: /stacks/covers/qiime2-square.svg
+    pages:
+      index: https://docs.qiime2.org/en/stable/myst.search.json
+      include: [tutorials/, how-to-guides/, explanations/]
+      # moving-pictures: succeeded by gut-to-soil, and in `stable` until 2027.1
+      exclude: [install, moving-pictures]
+
+  - url: https://moshpit.qiime2.org/en/stable/
+    source: https://github.com/bokulich-lab/moshpit-docs
+    title: 'Whole metagenome analysis with MOSHPIT'
+    description: 'Learn to assemble, annotate, and analyze whole metagenomes with MOSHPIT.'
     order: 1
+    shelf:
+      audience: Shotgun metagenomics
+      color: '#3a53a4'
+      image: /stacks/covers/moshpit.svg
+    pages:
+      index: https://moshpit.qiime2.org/en/stable/myst.search.json
+      include: [chapters/tutorials/, chapters/howtos/, chapters/workflows/, chapters/nextflow/]
+
+  - url: https://use.rachis.org/en/stable/
+    source: https://github.com/rachis-org/using-qiime2
+    title: 'Using rachis'
+    description: 'Learn how to leverage rachis to become a power user of QIIME 2, MOSHPIT, and other tools in the ecosystem.'
+    order: 2
+    shelf:
+      audience: Power users
+      color: '#1a414c'
+      image: /stacks/covers/rachis-stamp.svg
+    pages:
+      index: https://use.rachis.org/en/stable/myst.search.json
+      include: [tutorials/, how-to-guides/, explanations/]
+      exclude: [intro]
+
+  - url: https://develop.rachis.org/en/stable/
+    source: https://github.com/rachis-org/developing-with-qiime2
+    title: 'Developing with rachis'
+    description: "Ready to develop your own rachis tools, for yourself or others? We're excited to work with you - start here!"
+    order: 3
+    shelf:
+      audience: Developers
+      color: '#4f7d87'
+      image: /stacks/covers/rachis-wordmark.svg
+    pages:
+      index: https://develop.rachis.org/en/stable/objects.inv
+      include: [plugins/tutorials/, plugins/how-to-guides/, plugins/explanations/, framework/explanations/]
+      exclude: [intro, conclusion]
+
+  - url: https://readiab.org/
+    source: https://github.com/applied-bioinformatics/iab2
+    title: 'An Introduction to Applied Bioinformatics'
+    description: 'Written for an audience of biology undergraduates, learn core bioinformatics concepts through their implementation in Python and their application to real biological data.'
+    order: 4
+    shelf:
+      audience: Learners
+      color: '#3f3f3f'
+      image: /stacks/covers/iab.webp
+    pages:
+      index: https://readiab.org/objects.inv
+      exclude: [index]
+
+# Plugins whose documentation is part of a distribution's book: the Stacks
+# don't list their docs separately (their plugin pages keep the link).
+plugin_docs_ignore:
+  - q2-boots
+
+# Featured reading, in display order; the first is the large lead card.
+# Each card shows an `image` or a `code` excerpt from the article.
+# A card without a `url` shows `status` instead of a link.
+featured:
+  - title: Gut-to-soil axis tutorial
+    url: https://docs.qiime2.org/en/stable/tutorials/gut-to-soil/
+    book: Microbiome marker gene analysis with QIIME 2
+    kind: Tutorial
+    facts: 21 figures · 17 exercises
+    color: '#ed2224'
+    image: /stacks/featured/gut-to-soil.webp
+    blurb: 'Our recommended starting point for learning QIIME 2. Work through a complete marker gene analysis of real 16S rRNA data, from demultiplexed reads to statistics, while a small constructed data set illustrates your data at every step.'
+
+  - title: Building your first rachis plugin
+    url: https://develop.rachis.org/en/stable/plugins/tutorials/intro.html
+    book: Developing with rachis
+    kind: Tutorial
+    facts: 10 parts
+    color: '#4f7d87'
+    code: |
+      $ rachis dwq2 nw-align --help
+      Usage: rachis dwq2 nw-align [OPTIONS]
+
+        Align two DNA sequences using Needleman-Wunsch
+        (NW). This is a Python implementation of NW,
+        so it is very slow! This action is for
+        demonstration purposes only. 🐌
+
+      Inputs:
+        --i-seq1 ARTIFACT FeatureData[Sequence]
+    blurb: 'Start a plugin from the template, then grow it one step at a time: a method, a visualizer, a new artifact class, usage examples, and pipelines that run in parallel.'
+
+  - title: Cocoa fermentation
+    url: https://moshpit.qiime2.org/en/stable/chapters/tutorials/cocoa/cocoa-intro/
+    book: Whole metagenome analysis with MOSHPIT
+    kind: Tutorial
+    facts: 5 chapters
+    color: '#3a53a4'
+    image: /stacks/featured/cocoa.webp
+    blurb: 'Follow a published cocoa fermentation metagenomics data set from quality and host filtering through MAG reconstruction, taxonomic classification, and functional annotation.'
+
+  - title: Getting started with QIIME 2
+    url: https://docs.qiime2.org/en/stable/explanations/getting-started/
+    book: Microbiome marker gene analysis with QIIME 2
+    kind: Explanation
+    color: '#ed2224'
+    image: /stacks/featured/getting-started.webp
+    blurb: 'A 10-minute read introducing concepts that will make the rest of QIIME 2 easier to learn: interfaces, artifacts and visualizations, provenance, plugins and actions, and artifact classes.'
+
+  - title: Conceptual overview of marker gene data analysis
+    url: https://docs.qiime2.org/en/stable/explanations/conceptual-overview/
+    book: Microbiome marker gene analysis with QIIME 2
+    kind: Explanation
+    color: '#ed2224'
+    image: /stacks/featured/conceptual-overview.webp
+    blurb: 'A flowchart-guided tour of marker gene analysis, from demultiplexing and denoising to taxonomy and diversity, written for people new to microbiome research.'
+
+  - title: Using an Artifact Cache
+    url: https://use.rachis.org/en/stable/tutorials/use-the-artifact-cache/
+    book: Using rachis
+    kind: Tutorial
+    color: '#1a414c'
+    code: |
+      my-artifact-cache/
+      ├── data/
+      │   ├── uuid1/
+      │   └── uuid2/
+      ├── keys/
+      │   └── foo.yaml
+      ├── pools/
+      ├── processes/
+      └── VERSION
+    blurb: 'Control where rachis keeps its working files and manage Artifacts outside of zip files, from the command line or from Python.'
+
+  - title: Pairwise sequence alignment
+    url: https://readiab.org/pairwise-alignment.html
+    book: An Introduction to Applied Bioinformatics
+    kind: Chapter
+    color: '#3f3f3f'
+    code: |
+      ACCGGTGGAACCGG-TAACACCCAC
+      ACCGGT--AACCGGTTAACACCCAC
+    code_style: alignment
+    blurb: 'Why counting differences is not enough to compare two sequences, and how the Needleman-Wunsch and Smith-Waterman algorithms align them, with Python you can run.'
+
+  - title: Cancer Intervention Tutorial
+    url: https://docs.qiime2.org/en/stable/tutorials/cancer-intervention/
+    book: Microbiome marker gene analysis with QIIME 2
+    kind: Tutorial
+    facts: with a 28-video series
+    color: '#ed2224'
+    image: /stacks/featured/cancer-intervention.webp
+    blurb: 'An amplicon analysis tutorial and corresponding video series.'
+
+# "Tools of the moment" for the spotlight box in the right-hand column.
+# An entry shows from its `start` to its `end` date (both inclusive); when
+# none is current, the fallback photo shows.
+spotlight:
+  current: []
+  # - title: fq-manifestor
+  #   url: https://...
+  #   image: /stacks/spotlight/<file>
+  #   alt: '...'
+  #   blurb: '...'
+  #   start: 2027-01-01
+  #   end: 2027-01-31
+  fallback:
+    image: /stacks/spotlight/abbey-bookshop.webp
+    alt: 'Shelves of books and a wooden ladder at the Abbey Bookshop in Paris. Photo: Greg Caporaso.'
+
+# Forum topics by tag on forum.qiime2.org, one list per tag, in the main
+# column after the featured reading, in this order; each list shows the
+# `count` newest topics. `exclude` can list topic IDs to leave out (such as a
+# tag's own index topic).
+forum:
+  - title: From the QIIME 2 Forum
+    tag: featured-doc
+    count: 6
+  - title: Featured tools
+    tag: featured-tool
+    count: 6
+
+# News from the forum, through these RSS feeds (a post in more than one feed
+# is listed once, with the first feed's link).
+news:
+  feeds:
+    - https://rachis.org/rss.xml
+  count: 6
+
+# The glossary page whose terms the "From the glossary" card shows.
+glossary: https://news.rachis.org/en/latest/glossary.json
+
+# The distributions behind the two random cards under the spotlight:
+# - "Stand-alone plugin" picks a catalog plugin that none of these
+#   distributions includes in its newest release (`name` as in distros/);
+# - "From the reference" picks an action from the plugin reference pages of
+#   the distribution's book (`book`, one of the books above), found in the
+#   book's myst.search.json; an action in several of these is listed once.
+distributions:
+  - name: qiime2
+    title: QIIME 2
+    book: https://docs.qiime2.org/en/stable/
+  - name: moshpit
+    title: MOSHPIT
+    book: https://moshpit.qiime2.org/en/stable/
 
 tutorials:
   - url: https://docs.qiime2.org/en/stable/tutorials/cancer-intervention/
