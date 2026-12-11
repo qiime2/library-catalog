@@ -12,9 +12,9 @@ books:
     order: 1
 
 tutorials:
-  - url: https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/
-    source: https://github.com/qiime2/cancer-microbiome-intervention-tutorial
-    title: QIIME 2 Cancer Microbiome Intervention Tutorial
+  - url: https://docs.qiime2.org/en/stable/tutorials/cancer-intervention/
+    source: https://github.com/qiime2/cancer-intervention-tutorial
+    title: Cancer Intervention Tutorial
     description: 'This tutorial was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.'
 
   - url: https://amf-tutorial.readthedocs.io/en/latest/
