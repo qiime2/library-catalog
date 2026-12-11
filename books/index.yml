@@ -17,7 +17,7 @@ books:
     description: 'Learn to use QIIME 2 for marker gene (amplicon) data analysis, from raw sequences through publication-quality visualizations and statistics.'
     order: 0
     shelf:
-      audience: Amplicon analysis
+      audience: Microbiome Scientists
       color: '#ed2224'
       image: /stacks/covers/qiime2-square.svg
     pages:
@@ -32,7 +32,7 @@ books:
     description: 'Learn to assemble, annotate, and analyze whole metagenomes with MOSHPIT.'
     order: 1
     shelf:
-      audience: Shotgun metagenomics
+      audience: Microbiome Scientists
       color: '#3a53a4'
       image: /stacks/covers/moshpit.svg
     pages:
@@ -45,7 +45,7 @@ books:
     description: 'Learn how to leverage rachis to become a power user of QIIME 2, MOSHPIT, and other tools in the ecosystem.'
     order: 2
     shelf:
-      audience: Power users
+      audience: Data Scientists
       color: '#1a414c'
       image: /stacks/covers/rachis-stamp.svg
     pages:
@@ -59,7 +59,7 @@ books:
     description: "Ready to develop your own rachis tools, for yourself or others? We're excited to work with you - start here!"
     order: 3
     shelf:
-      audience: Developers
+      audience: Research Software Engineers
       color: '#4f7d87'
       image: /stacks/covers/rachis-wordmark.svg
     pages:
@@ -73,7 +73,7 @@ books:
     description: 'Written for an audience of biology undergraduates, learn core bioinformatics concepts through their implementation in Python and their application to real biological data.'
     order: 4
     shelf:
-      audience: Learners
+      audience: Biology Students
       color: '#3f3f3f'
       image: /stacks/covers/iab.webp
     pages:
