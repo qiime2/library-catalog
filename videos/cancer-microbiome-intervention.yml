@@ -1,7 +1,7 @@
 provider: youtube
 type: playlist
 url: https://www.youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt
-title: QIIME 2 Cancer Microbiome Intervention Tutorial (CMIT)
+title: Cancer Intervention Tutorial
 entries:
   # python yt-dlp --no-warnings --print '  - %(.{id,title,description,uploader,uploader_id,timestamp})s' 'https://www.youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt'
   - {'id': 'iqz1c2QhUD8', 'title': 'Introduction to the QIIME 2 Cancer Microbiome Intervention video tutorial', 'description': 'This video introduces the QIIME 2 Cancer Microbiome Intervention video tutorial, a video playlist that will receive new content weekly in early 2022. \n\nThe corresponding written tutorial is available as a JupyterBook in QIIME 2 documentation at https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial.', 'uploader': 'QIIME 2', 'uploader_id': '@QIIME2', 'timestamp': 1645459233}
